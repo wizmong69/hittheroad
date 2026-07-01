@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI측정기</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"맑은 고딕",sans-serif;
+}
+
+body{
+
+    background:#ffe95c;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    min-height:100vh;
+
+}
+
+.container{
+
+    width:700px;
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:40px;
+
+    box-shadow:0 0 30px rgba(0,0,0,0.3);
+
+    text-align:center;
+
+}
+
+h1{
+
+    color:#ff6600;
+
+    font-size:48px;
+
+    margin-bottom:30px;
+
+    text-shadow:2px 2px 4px gray;
+
+}
+
+.input-box{
+
+    margin:20px;
+
+}
+
+label{
+
+    font-size:24px;
+    font-weight:bold;
+
+}
+
+input{
+
+    width:180px;
+
+    height:45px;
+
+    font-size:22px;
+
+    text-align:center;
+
+    margin-left:10px;
+
+    border-radius:10px;
+
+    border:2px solid gray;
+
+}
+
+button{
+
+    width:220px;
+
+    height:55px;
+
+    margin-top:20px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:#ff6600;
+
+    border:none;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#ff3300;
+
+    transform:scale(1.05);
+
+}
+
+#result{
+
+    margin-top:30px;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:blue;
+
+}
+
+#advice{
+
+    margin-top:25px;
+
+    text-align:left;
+
+    line-height:1.8;
+
+    font-size:20px;
+
+    border:2px solid orange;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    background:#fff8dc;
+
+}
+
+.footer{
+
+    margin-top:40px;
+
+    font-size:30px;
+
+    color:purple;
+
+    font-weight:bold;
+
+    letter-spacing:3px;
+
+}
+
+</style>
+
+<script>
+
+function bmi(){
+
+    let h=document.getElementById("height").value;
+    let w=document.getElementById("weight").value;
+
+    if(h=="" || w==""){
+
+        alert("키와 몸무게를 입력하세요.");
+        return;
+
+    }
+
+    let meter=h/100;
+
+    let bmi=w/(meter*meter);
+
+    let state="";
+    let advice="";
+
+    if(bmi<18.5){
+
+        state="저체중";
+
+        advice="현재 BMI는 정상 범위보다 낮아 체중이 부족한 상태입니다. 균형 잡힌 식사를 통해 충분한 단백질과 비타민, 무기질을 섭취하고 규칙적인 근력운동을 병행하는 것이 좋습니다. 갑작스러운 체중 감소가 있었다면 건강 이상 여부를 확인하기 위해 의료기관에서 상담을 받아보는 것을 권장합니다.";
+
+    }
+
+    else if(bmi<23){
+
+        state="정상";
+
+        advice="현재 BMI는 정상 범위에 속하며 매우 좋은 상태입니다. 지금처럼 규칙적인 식사와 꾸준한 운동을 유지하면 건강을 오래 지킬 수 있습니다. 충분한 수면과 스트레스 관리도 중요하며, 정기적인 건강검진을 통해 현재의 건강 상태를 지속적으로 확인하는 것을 권장합니다.";
+
+    }
+
+    else if(bmi<25){
+
+        state="과체중";
+
+        advice="현재 BMI는 과체중 범위에 해당합니다. 식사량을 조금 줄이고 탄수화물과 당분 섭취를 조절하며 주 3~5회 이상의 유산소 운동과 근력운동을 병행하는 것이 좋습니다. 체중을 서서히 감량하면 심혈관질환과 당뇨병 발생 위험을 줄이는 데 도움이 됩니다.";
+
+    }
+
+    else{
+
+        state="비만";
+
+        advice="현재 BMI는 비만 범위에 해당하므로 생활습관 개선이 필요합니다. 균형 잡힌 식단과 규칙적인 운동을 꾸준히 실천하시고 필요하면 전문 의료진과 상담하여 체중 관리 계획을 세우는 것이 좋습니다. 특히 혈압, 혈당, 콜레스테롤을 정기적으로 확인하여 합병증을 예방하는 것이 중요합니다.";
+
+    }
+
+    document.getElementById("result").innerHTML=
+    "BMI : <b>"+bmi.toFixed(1)+"</b> ("+state+")";
+
+    document.getElementById("advice").innerHTML=
+    "<b>👨‍⚕️ 의사의 조언</b><br><br>"+advice;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>BMI측정기</h1>
+
+<div class="input-box">
+
+<label>키(cm)</label>
+<input type="number" id="height">
+
+</div>
+
+<div class="input-box">
+
+<label>몸무게(kg)</label>
+<input type="number" id="weight">
+
+</div>
+
+<button onclick="bmi()">BMI 계산하기</button>
+
+<div id="result"></div>
+
+<div id="advice"></div>
+
+<div class="footer">
+Hit the Road
+</div>
+
+</div>
+
+</body>
+</html>
